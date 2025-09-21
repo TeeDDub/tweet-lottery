@@ -1,0 +1,45 @@
+{
+	"manifest_version": 3,
+	"name": "Tweet Lottery (RT & Quotes Picker)",
+	"version": "0.1.0",
+	"description": "트윗의 리트윗/인용 참여자 중 당첨자를 추첨합니다. 작성자 제외 및 팔로워 필터 지원.",
+	"icons": {
+		"16": "icons/TweetLottery.png",
+		"32": "icons/TweetLottery.png",
+		"48": "icons/TweetLottery.png",
+		"128": "icons/TweetLottery.png"
+	},
+	"permissions": [
+		"scripting",
+		"tabs",
+		"storage",
+		"debugger"
+	],
+	"host_permissions": [
+		"https://x.com/*",
+		"https://twitter.com/*"
+	],
+	"background": {
+		"service_worker": "src/background.js",
+		"type": "module"
+	},
+	"content_scripts": [
+		{
+			"matches": [
+				"https://x.com/*/status/*",
+				"https://twitter.com/*/status/*"
+			],
+			"js": ["src/content.js"],
+			"run_at": "document_idle"
+		}
+	],
+	"options_page": "src/options.html",
+	"action": {
+		"default_title": "Tweet Lottery",
+		"default_icon": {
+			"16": "icons/TweetLottery.png",
+			"24": "icons/TweetLottery.png",
+			"32": "icons/TweetLottery.png"
+		}
+	}
+}
